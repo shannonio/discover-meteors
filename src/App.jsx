@@ -8,6 +8,7 @@ import Insights from "./components/Insights";
 import LargestMeteorites from "./components/LargestMeteorites";
 import MapView from "./components/MapView";
 import DiscoveryTabs from "./components/DiscoveryTabs";
+import ExplorerTabs from "./components/ExplorerTabs";
 
 export default function App() {
   const setMeteorites = useStore((s) => s.setMeteorites);
@@ -47,6 +48,7 @@ export default function App() {
 
         <aside className="right-rail">
           <DiscoveryTabs />
+          <ExplorerTabs />
         </aside>
       </div>
     </div>

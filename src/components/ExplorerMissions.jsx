@@ -32,7 +32,6 @@ export default function ExplorerMissions() {
 
   return (
     <div className="tab-section">
-      <h3>Explorer Missions</h3>
       <div className="mission-list">
         {missions.map((mission) => (
           <div key={mission.label} className="mission-item">

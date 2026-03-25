@@ -4,17 +4,10 @@ import { formatMass, getFunFacts } from "../utils/facts";
 import ExplorerMissions from "./ExplorerMissions";
 import ChallengeCard from "./ChallengeCard";
 
-const TABS = [
-  "discover",
-  "fun",
-  "history",
-  "geography",
-  "missions",
-  "challenge",
-];
+const TABS = ["fun", "history", "geography"];
 
 export default function DiscoveryTabs() {
-  const [activeTab, setActiveTab] = useState("discover");
+  const [activeTab, setActiveTab] = useState("fun");
   const selectedMeteorite = useStore((s) => s.selectedMeteorite);
   const clearSelection = useStore((s) => s.clearSelection);
 
@@ -26,27 +19,6 @@ export default function DiscoveryTabs() {
 
   return (
     <div className="panel tab-panel">
-      <div className="tab-panel-header">
-        <div>
-          <h2>
-            {selectedMeteorite
-              ? `☄️ ${selectedMeteorite.name}`
-              : "☄️ Discovery Station"}
-          </h2>
-          <p className="muted-text">
-            {selectedMeteorite
-              ? selectedMeteorite.recclass
-              : "Click a meteorite on the map to open its explorer cards."}
-          </p>
-        </div>
-
-        {selectedMeteorite ? (
-          <button className="small-button" onClick={clearSelection}>
-            Close
-          </button>
-        ) : null}
-      </div>
-
       <div className="tab-row">
         {TABS.map((tab) => (
           <button
@@ -54,55 +26,40 @@ export default function DiscoveryTabs() {
             className={`tab-button ${activeTab === tab ? "tab-button-active" : ""}`}
             onClick={() => setActiveTab(tab)}
           >
-            {tab === "discover" && "🔭 Discover"}
             {tab === "fun" && "🧠 Fun Facts"}
             {tab === "history" && "📚 History"}
             {tab === "geography" && "🗺️ Geography"}
-            {tab === "missions" && "🚀 Missions"}
-            {tab === "challenge" && "🎯 Challenge"}
           </button>
         ))}
       </div>
 
+      <div className="tab-panel-header">
+        <div className="tab-meteor-title">
+          <h2>
+            {selectedMeteorite
+              ? `☄️ ${selectedMeteorite.name}`
+              : "☄️ Discovery Station"}
+          </h2>
+
+          {selectedMeteorite ? (
+            <button className="small-button" onClick={clearSelection}>
+              Close
+            </button>
+          ) : null}
+        </div>
+
+        {selectedMeteorite ? (
+          <div className="story-grid">
+            <div className="story-chip">📅 {selectedMeteorite.yearNum}</div>
+            <div className="story-chip">
+              ⚖️ {formatMass(selectedMeteorite.mass)}
+            </div>
+            <div className="story-chip">🧪 {selectedMeteorite.recclass}</div>
+          </div>
+        ) : null}
+      </div>
+
       <div className="tab-content">
-        {activeTab === "discover" && (
-          <>
-            {selectedMeteorite ? (
-              <div className="tab-section">
-                <div className="story-grid">
-                  <div className="story-chip">
-                    📅 {selectedMeteorite.yearNum}
-                  </div>
-                  <div className="story-chip">
-                    ⚖️ {formatMass(selectedMeteorite.mass)}
-                  </div>
-                  <div className="story-chip">🪨 {selectedMeteorite.fall}</div>
-                  <div className="story-chip">
-                    🧪 {selectedMeteorite.recclass}
-                  </div>
-                </div>
-
-                <div className="history-box">
-                  <h3>Explorer Notes</h3>
-                  <p>
-                    You discovered <strong>{selectedMeteorite.name}</strong>, a
-                    meteorite recorded in{" "}
-                    <strong>{selectedMeteorite.yearNum}</strong>. Scientists
-                    study meteorites like this to learn what ancient space rocks
-                    are made of.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div className="empty-space-art">
-                <div>🌎</div>
-                <div>✨</div>
-                <div>☄️</div>
-              </div>
-            )}
-          </>
-        )}
-
         {activeTab === "fun" && (
           <>
             {selectedMeteorite ? (
