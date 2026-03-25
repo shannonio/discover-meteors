@@ -6,10 +6,8 @@ import TopBar from "./components/TopBar";
 import TimeControls from "./components/TimeControls";
 import Insights from "./components/Insights";
 import LargestMeteorites from "./components/LargestMeteorites";
-import ChallengeCard from "./components/ChallengeCard";
-import DiscoveryPanel from "./components/DiscoveryPanel";
-import ExplorerMissions from "./components/ExplorerMissions";
 import MapView from "./components/MapView";
+import DiscoveryTabs from "./components/DiscoveryTabs";
 
 export default function App() {
   const setMeteorites = useStore((s) => s.setMeteorites);
@@ -33,24 +31,22 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell fixed-app-shell">
       <TopBar />
 
-      <div className="app-content">
-        <aside className="sidebar">
+      <div className="viewport-layout">
+        <aside className="left-rail scroll-rail">
           <TimeControls />
           <Insights />
-          <ExplorerMissions />
           <LargestMeteorites />
-          <ChallengeCard />
         </aside>
 
-        <main className="main-stage">
+        <main className="center-stage">
           <MapView />
         </main>
 
-        <aside className="detail-rail">
-          <DiscoveryPanel />
+        <aside className="right-rail">
+          <DiscoveryTabs />
         </aside>
       </div>
     </div>

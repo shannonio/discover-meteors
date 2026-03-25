@@ -1,38 +1,38 @@
+import { useMemo } from "react";
 import { useStore } from "../store/useStore";
 
 export default function ExplorerMissions() {
   const discoveredIds = useStore((s) => s.discoveredIds);
   const meteorites = useStore((s) => s.meteorites);
 
-  const discovered = meteorites.filter((m) => discoveredIds[m.id]);
+  const discovered = useMemo(() => {
+    return meteorites.filter((m) => discoveredIds[m.id]);
+  }, [meteorites, discoveredIds]);
 
-  const foundOld = discovered.some((m) => m.yearNum < 1900);
-  const foundHeavy = discovered.some((m) => m.mass > 10000);
-  const foundSouth = discovered.some((m) => m.reclat < 0);
-  const foundEurope = discovered.some((m) => m.regionLabel === "Europe");
-
-  const missions = [
-    {
-      label: "Find a meteorite recorded before 1900",
-      done: foundOld,
-    },
-    {
-      label: "Find a meteorite heavier than 10 kg",
-      done: foundHeavy,
-    },
-    {
-      label: "Find one in the Southern Hemisphere",
-      done: foundSouth,
-    },
-    {
-      label: "Find one in Europe",
-      done: foundEurope,
-    },
-  ];
+  const missions = useMemo(() => {
+    return [
+      {
+        label: "Find a meteorite recorded before 1900",
+        done: discovered.some((m) => m.yearNum < 1900),
+      },
+      {
+        label: "Find a meteorite heavier than 10 kg",
+        done: discovered.some((m) => m.mass > 10000),
+      },
+      {
+        label: "Find one in the Southern Hemisphere",
+        done: discovered.some((m) => m.reclat < 0),
+      },
+      {
+        label: "Find one in Europe",
+        done: discovered.some((m) => m.regionLabel === "Europe"),
+      },
+    ];
+  }, [discovered]);
 
   return (
-    <div className="panel mission-panel">
-      <h2>🚀 Explorer Missions</h2>
+    <div className="tab-section">
+      <h3>Explorer Missions</h3>
       <div className="mission-list">
         {missions.map((mission) => (
           <div key={mission.label} className="mission-item">

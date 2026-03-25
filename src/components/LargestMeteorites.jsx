@@ -7,7 +7,7 @@ export default function LargestMeteorites() {
   const selectMeteorite = useStore((s) => s.selectMeteorite);
 
   const topFive = useMemo(() => {
-    return [...filtered].sort((a, b) => b.mass - a.mass).slice(0, 5);
+    return [...filtered].sort((a, b) => b.mass - a.mass).slice(0, 3);
   }, [filtered]);
 
   return (

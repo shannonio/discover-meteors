@@ -1,5 +1,6 @@
 import { useStore } from "../store/useStore";
 import { formatMass, getFunFacts } from "../utils/facts";
+/// REMOVE ME
 
 export default function DiscoveryPanel() {
   const selectedMeteorite = useStore((s) => s.selectedMeteorite);

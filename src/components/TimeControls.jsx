@@ -42,19 +42,6 @@ export default function TimeControls() {
         value={filters.year}
         onChange={(e) => setFilters({ year: Number(e.target.value) })}
       />
-
-      <div className="filter-row">
-        <label>Type of record</label>
-        <select
-          className="select"
-          value={filters.fall}
-          onChange={(e) => setFilters({ fall: e.target.value })}
-        >
-          <option value="all">All</option>
-          <option value="Fell">Fell</option>
-          <option value="Found">Found</option>
-        </select>
-      </div>
     </div>
   );
 }
