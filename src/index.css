@@ -647,3 +647,34 @@ body,
     overflow: visible;
   }
 }
+
+.selected-meteorite-icon {
+  background: transparent;
+  border: none;
+}
+
+.meteor-emoji-marker {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  animation: meteor-bounce 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(79, 70, 229, 0.28));
+}
+
+.meteor-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+@keyframes meteor-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}

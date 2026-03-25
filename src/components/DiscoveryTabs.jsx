@@ -20,6 +20,7 @@ export default function DiscoveryTabs() {
 
   const facts = useMemo(() => {
     if (!selectedMeteorite) return [];
+    console.log("Calculating fun facts for", selectedMeteorite);
     return getFunFacts(selectedMeteorite);
   }, [selectedMeteorite]);
 

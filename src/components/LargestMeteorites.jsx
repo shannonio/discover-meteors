@@ -6,7 +6,7 @@ export default function LargestMeteorites() {
   const filtered = useStore((s) => s.filtered);
   const selectMeteorite = useStore((s) => s.selectMeteorite);
 
-  const topFive = useMemo(() => {
+  const topThree = useMemo(() => {
     return [...filtered].sort((a, b) => b.mass - a.mass).slice(0, 3);
   }, [filtered]);
 
@@ -14,11 +14,11 @@ export default function LargestMeteorites() {
     <div className="panel">
       <h2>🏆 Giant Space Rocks</h2>
 
-      {topFive.length === 0 ? (
+      {topThree.length === 0 ? (
         <p>No meteorites to rank right now.</p>
       ) : (
         <div className="list-stack">
-          {topFive.map((m, index) => (
+          {topThree.map((m, index) => (
             <button
               key={m.id}
               className="list-card"

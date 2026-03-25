@@ -24,6 +24,8 @@ export const normalize = (rows) => {
       reclat: Number(m.reclat),
       reclong: Number(m.reclong),
       yearNum: new Date(m.year).getFullYear(),
+      hemisphere: getHemisphere(Number(m.reclat), Number(m.reclong)),
+      regionLabel: getRegionLabel(Number(m.reclat), Number(m.reclong)),
     }))
     .filter(
       (m) =>

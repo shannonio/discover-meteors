@@ -1,26 +1,32 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import {
   MapContainer,
   TileLayer,
   CircleMarker,
   Popup,
   Tooltip,
+  Marker,
   useMap,
 } from "react-leaflet";
+import L from "leaflet";
 import { useStore } from "../store/useStore";
 
 const getMarkerColor = (meteorite) => {
   const type = meteorite.recclass.toLowerCase();
 
-  if (type.includes("iron")) return "#a855f7";
-  if (meteorite.fall === "Fell") return "#fb7185";
-  if (type.includes("chondrite")) return "#f59e0b";
-  return "#38bdf8";
+  if (type.includes("iron")) return "#7c3aed"; // purple
+  if (
+    type.includes("chondrite") ||
+    type.startsWith("h") ||
+    type.startsWith("l")
+  )
+    return "#f59e0b"; // orange
+  if (meteorite.fall === "Fell") return "#fb7185"; // red
+  return "#38bdf8"; // blue
 };
 
-const getMarkerRadius = (mass, isSelected) => {
-  const base = Math.max(5, Math.min(18, Math.log10(mass + 1) * 4));
-  return isSelected ? base + 4 : base;
+const getMarkerRadius = (mass) => {
+  return Math.max(5, Math.min(18, Math.log10(mass + 1) * 4));
 };
 
 function FlyToSelected() {
@@ -30,7 +36,7 @@ function FlyToSelected() {
   useEffect(() => {
     if (!selectedMeteorite) return;
 
-    map.flyTo([selectedMeteorite.reclat, selectedMeteorite.reclong], 4, {
+    map.flyTo([selectedMeteorite.reclat, selectedMeteorite.reclong], 6, {
       duration: 1.4,
     });
   }, [selectedMeteorite, map]);
@@ -46,6 +52,19 @@ export default function MapView() {
   const selectMeteorite = useStore((s) => s.selectMeteorite);
   const selectRandomMeteorite = useStore((s) => s.selectRandomMeteorite);
   const celebrationMessage = useStore((s) => s.celebrationMessage);
+
+  const selectedMeteoriteIcon = useMemo(() => {
+    return L.divIcon({
+      className: "selected-meteorite-icon",
+      html: `
+        <div class="meteor-emoji-marker">
+          <span class="meteor-emoji">☄️</span>
+        </div>
+      `,
+      iconSize: [40, 40],
+      iconAnchor: [20, 20],
+    });
+  }, []);
 
   return (
     <div className="map-shell">
@@ -64,7 +83,7 @@ export default function MapView() {
       <MapContainer
         center={[20, 0]}
         zoom={2}
-        style={{ height: "80vh", width: "100%" }}
+        style={{ height: "100%", width: "100%" }}
         worldCopyJump={true}
       >
         <TileLayer
@@ -79,18 +98,20 @@ export default function MapView() {
           const isHidden =
             filters.discoveryMode && !discoveredIds[m.id] && m !== filtered[0];
 
+          if (isSelected) return null;
+
           const color = getMarkerColor(m);
 
           return (
             <CircleMarker
               key={m.id}
               center={[m.reclat, m.reclong]}
-              radius={isHidden ? 4 : getMarkerRadius(m.mass, isSelected)}
+              radius={isHidden ? 4 : getMarkerRadius(m.mass)}
               pathOptions={{
                 color,
                 fillColor: color,
                 fillOpacity: isHidden ? 0.3 : 0.85,
-                weight: isSelected ? 4 : 2,
+                weight: 2,
               }}
               eventHandlers={{
                 click: () => selectMeteorite(m),
@@ -110,28 +131,51 @@ export default function MapView() {
             </CircleMarker>
           );
         })}
+
+        {selectedMeteorite && (
+          <Marker
+            position={[selectedMeteorite.reclat, selectedMeteorite.reclong]}
+            icon={selectedMeteoriteIcon}
+            eventHandlers={{
+              click: () => selectMeteorite(selectedMeteorite),
+            }}
+          >
+            <Tooltip direction="top" offset={[0, -12]} opacity={1} permanent>
+              ✨ Selected: {selectedMeteorite.name}
+            </Tooltip>
+
+            <Popup>
+              <strong>{selectedMeteorite.name}</strong>
+              <br />
+              {selectedMeteorite.yearNum}
+              <br />
+              {selectedMeteorite.recclass}
+            </Popup>
+          </Marker>
+        )}
       </MapContainer>
 
       <div className="legend cute-legend">
-        <div className="legend-title">🌈 Map Key</div>
+        <div className="legend-title">☄️ Meteorite Map Key</div>
+
+        <div className="legend-row">
+          <span className="legend-dot purple"></span>
+          <span>Iron meteorites (made mostly of metal)</span>
+        </div>
+
+        <div className="legend-row">
+          <span className="legend-dot amber"></span>
+          <span>Chondrites (rocky meteorites)</span>
+        </div>
+
         <div className="legend-row">
           <span className="legend-dot pink"></span>
           <span>Seen falling from the sky</span>
         </div>
-        <div className="legend-row">
-          <span className="legend-dot amber"></span>
-          <span>Chondrite meteorite</span>
-        </div>
-        <div className="legend-row">
-          <span className="legend-dot purple"></span>
-          <span>Iron meteorite</span>
-        </div>
+
         <div className="legend-row">
           <span className="legend-dot blue"></span>
-          <span>Other meteorite types</span>
-        </div>
-        <div className="legend-row">
-          <span>💡 Bigger circles = heavier meteorites</span>
+          <span>Other space rocks</span>
         </div>
       </div>
     </div>
