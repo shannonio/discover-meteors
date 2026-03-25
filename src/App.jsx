@@ -8,6 +8,7 @@ import Insights from "./components/Insights";
 import LargestMeteorites from "./components/LargestMeteorites";
 import ChallengeCard from "./components/ChallengeCard";
 import DiscoveryPanel from "./components/DiscoveryPanel";
+import ExplorerMissions from "./components/ExplorerMissions";
 import MapView from "./components/MapView";
 
 export default function App() {
@@ -39,6 +40,7 @@ export default function App() {
         <aside className="sidebar">
           <TimeControls />
           <Insights />
+          <ExplorerMissions />
           <LargestMeteorites />
           <ChallengeCard />
         </aside>

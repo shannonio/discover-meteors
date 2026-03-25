@@ -22,6 +22,10 @@ export default function DiscoveryPanel() {
         <div>
           <h2>☄️ {selectedMeteorite.name}</h2>
           <p className="muted-text">{selectedMeteorite.recclass}</p>
+          <p className="muted-text">
+            Space explorer report: this rock traveled through space before
+            reaching Earth.
+          </p>
         </div>
 
         <button className="small-button" onClick={clearSelection}>

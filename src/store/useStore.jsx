@@ -19,6 +19,7 @@ export const useStore = create((set, get) => ({
   loading: true,
   selectedMeteorite: null,
   discoveredIds: {},
+  celebrationMessage: "",
   filters: {
     year: 2020,
     playing: false,
@@ -39,30 +40,37 @@ export const useStore = create((set, get) => ({
 
   setFilters: (newFilters) => {
     const filters = { ...get().filters, ...newFilters };
-    const meteorites = get().meteorites;
-    const filtered = getFilteredMeteorites(meteorites, filters);
-
-    const params = new URLSearchParams({
-      year: String(filters.year),
-      fall: filters.fall,
-      search: filters.search,
-      discoveryMode: String(filters.discoveryMode),
-    });
-
-    window.history.replaceState({}, "", `?${params.toString()}`);
+    const filtered = getFilteredMeteorites(get().meteorites, filters);
 
     set({ filters, filtered });
   },
 
   selectMeteorite: (meteorite) => {
+    const alreadyDiscovered = !!get().discoveredIds[meteorite.id];
     const discoveredIds = { ...get().discoveredIds, [meteorite.id]: true };
+
     set({
       selectedMeteorite: meteorite,
       discoveredIds,
+      celebrationMessage: alreadyDiscovered
+        ? `☄️ Visiting ${meteorite.name} again!`
+        : `🎉 You discovered ${meteorite.name}!`,
     });
+
+    setTimeout(() => {
+      if (get().celebrationMessage) {
+        set({ celebrationMessage: "" });
+      }
+    }, 2200);
   },
 
-  clearSelection: () => {
-    set({ selectedMeteorite: null });
+  clearSelection: () => set({ selectedMeteorite: null }),
+
+  selectRandomMeteorite: () => {
+    const filtered = get().filtered;
+    if (!filtered.length) return;
+
+    const meteorite = filtered[Math.floor(Math.random() * filtered.length)];
+    get().selectMeteorite(meteorite);
   },
 }));
